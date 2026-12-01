@@ -1,3 +1,5 @@
+"""DESTRUCTIVE LEGACY UTILITY: deletes and recreates ./chroma_db/document_chunks."""
+
 import chromadb
 import ollama
 from chromadb.utils.embedding_functions import (

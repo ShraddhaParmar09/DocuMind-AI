@@ -10,7 +10,9 @@ from rag_pipeline import (
     collection,
     answer_question,
     get_indexed_documents,
-    delete_document
+    delete_document,
+    choose_upload_source_id,
+    has_readable_content,
 )
 
 
@@ -116,6 +118,24 @@ def display_sources(sources):
             st.markdown("**Retrieved text:**")
             st.write(chunk)
 
+            supported_claims = source.get("supports_claims", [])
+            if supported_claims:
+                st.markdown("**Supports:**")
+                for claim in supported_claims:
+                    st.write(claim)
+
+
+def display_answer(answer, status=None):
+    """Render an answer using its saved success or error state."""
+    if status in ("ollama_unavailable", "invalid_model_response", "ollama_error"):
+        st.error(answer)
+    elif status == "unsupported_claims":
+        st.warning(answer)
+    elif status == "insufficient_evidence":
+        st.info(answer)
+    else:
+        st.markdown(answer)
+
 
 
 # --------------------------------------------------
@@ -147,21 +167,17 @@ with st.sidebar:
                 try:
 
                     content = extract_text(uploaded_file)
-                    print(content[:1000])
 
-                    if not content.strip():
+                    if not has_readable_content(content):
                         st.warning(
                             f"No readable text found in {uploaded_file.name}."
                         )
                         continue
 
-                    source_id = os.path.normcase(
-                        os.path.abspath(
-                            os.path.join(
-                                "data",
-                                uploaded_file.name
-                            )
-                        )
+                    source_id = choose_upload_source_id(
+                        os.path.join("data", uploaded_file.name),
+                        content,
+                        get_indexed_documents(),
                     )
 
                     index_document(
@@ -238,13 +254,14 @@ for message in st.session_state.messages:
 
     with st.chat_message(message["role"]):
 
-        st.markdown(message["content"])
-
         if message["role"] == "assistant":
+            display_answer(message["content"], message.get("status"))
 
             display_sources(
                 message.get("sources", [])
             )
+        else:
+            st.markdown(message["content"])
 
 
 # --------------------------------------------------
@@ -273,7 +290,8 @@ if question:
 
             result = {
                 "answer": "Please upload and index a document first.",
-                "sources": []
+                "sources": [],
+                "status": "insufficient_evidence",
             }
 
         else:
@@ -292,7 +310,7 @@ if question:
         answer = result["answer"]
         sources = result["sources"]
 
-        st.markdown(answer)
+        display_answer(answer, result.get("status"))
 
         # Display citations
         display_sources(sources)
@@ -301,5 +319,6 @@ if question:
     st.session_state.messages.append({
         "role": "assistant",
         "content": answer,
-        "sources": sources
+        "sources": sources,
+        "status": result.get("status", "ok"),
     })

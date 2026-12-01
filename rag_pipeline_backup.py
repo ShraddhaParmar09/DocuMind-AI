@@ -1,4 +1,6 @@
 
+"""LEGACY DATABASE-WRITING UTILITY: answer_question deletes/recreates document_chunks."""
+
 import chromadb
 import ollama
 from chromadb.utils.embedding_functions import (
@@ -44,68 +46,68 @@ def answer_question(query, file_path):
 
     # 4. Connect to ChromaDB
     client = chromadb.PersistentClient(path="./chroma_db")
-
-    embedding_function = SentenceTransformerEmbeddingFunction(
-        model_name="sentence-transformers/all-MiniLM-L6-v2"
-    )
-
-    # Remove the previous collection if it exists
     try:
-        client.delete_collection(name="document_chunks")
-    except Exception:
-        pass
+        embedding_function = SentenceTransformerEmbeddingFunction(
+            model_name="sentence-transformers/all-MiniLM-L6-v2"
+        )
 
-    # Create a fresh collection
-    collection = client.create_collection(
-        name="document_chunks",
-        embedding_function=embedding_function,
-        metadata={"hnsw:space": "cosine"}
-    )
+        # Remove the previous collection if it exists
+        try:
+            client.delete_collection(name="document_chunks")
+        except Exception:
+            pass
 
-    # 5. Store document chunks
-    collection.upsert(
-        ids=[f"chunk_{i}" for i in range(len(chunks))],
-        documents=chunks
-    )
+        # Create a fresh collection
+        collection = client.create_collection(
+            name="document_chunks",
+            embedding_function=embedding_function,
+            metadata={"hnsw:space": "cosine"}
+        )
 
-
-    # 6. Retrieve relevant chunks
-    results = collection.query(
-        query_texts=[query],
-        n_results=min(2, len(chunks))
-    )
-
-    context_parts = []
-
-    for text, distance in zip(
-        results["documents"][0],
-        results["distances"][0]
-    ):
-        # Convert cosine distance to similarity
-        similarity = 1 - distance
-
-        # Keep only relevant chunks
-        if similarity >= 0.30:
-            context_parts.append({
-                "text": text,
-                "similarity": similarity
-            })
-
-    # Return if no relevant information was found
-    if not context_parts:
-        return (
-            "The provided documents do not contain enough "
-            "information to answer this question."
+        # 5. Store document chunks
+        collection.upsert(
+            ids=[f"chunk_{i}" for i in range(len(chunks))],
+            documents=chunks
         )
 
 
-    # 7. Combine retrieved chunks into context
-    context = "\n\n".join(
-        part["text"] for part in context_parts
-    )
+        # 6. Retrieve relevant chunks
+        results = collection.query(
+            query_texts=[query],
+            n_results=min(2, len(chunks))
+        )
 
-    # 8. Create the answer prompt
-    prompt = f"""
+        context_parts = []
+
+        for text, distance in zip(
+            results["documents"][0],
+            results["distances"][0]
+        ):
+            # Convert cosine distance to similarity
+            similarity = 1 - distance
+
+            # Keep only relevant chunks
+            if similarity >= 0.30:
+                context_parts.append({
+                    "text": text,
+                    "similarity": similarity
+                })
+
+        # Return if no relevant information was found
+        if not context_parts:
+            return (
+                "The provided documents do not contain enough "
+                "information to answer this question."
+            )
+
+
+        # 7. Combine retrieved chunks into context
+        context = "\n\n".join(
+            part["text"] for part in context_parts
+        )
+
+        # 8. Create the answer prompt
+        prompt = f"""
 You are a document question-answering assistant.
 
 Rules:
@@ -127,17 +129,19 @@ Question:
 Answer:
 """
 
-    # 9. Generate the answer using Ollama
-    response = ollama.chat(
-        model="qwen2.5:3b",
-        messages=[
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ]
-    )
+        # 9. Generate the answer using Ollama
+        response = ollama.chat(
+            model="qwen2.5:3b",
+            messages=[
+                {
+                    "role": "user",
+                    "content": prompt
+                }
+            ]
+        )
 
-    # 10. Return the generated answer
-    answer = response["message"]["content"]
-    return answer.strip()
+        # 10. Return the generated answer
+        answer = response["message"]["content"]
+        return answer.strip()
+    finally:
+        client.close()

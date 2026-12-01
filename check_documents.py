@@ -1,3 +1,5 @@
+"""MANUAL DATABASE-WRITING UTILITY: indexes fixtures into ./chroma_db."""
+
 from rag_pipeline import prepare_documents
 
 paths = [

@@ -1,31 +1,42 @@
+import unittest
 
 from rag_pipeline import create_chunks
 
-sample_paragraphs = [
-    "RAG stands for Retrieval-Augmented Generation. "
-    "It retrieves relevant information before generating an answer.",
 
-    "Embeddings are numerical representations of text. "
-    "They convert text into vectors.",
+class ChunkingTests(unittest.TestCase):
+    def test_chunks_respect_size_and_overlap_oversized_unbroken_text(self):
+        source = "x" * 2350
+        chunks = create_chunks([source], chunk_size=400, overlap=40)
+        self.assertTrue(chunks)
+        self.assertTrue(all(len(chunk) <= 400 for chunk in chunks))
+        self.assertTrue(all(chunk in source for chunk in chunks))
 
-    "A vector database stores embeddings and helps retrieve "
-    "semantically similar information."
-]
+        covered = [False] * len(source)
+        cursor = 0
+        for chunk in chunks:
+            start = source.find(chunk, cursor)
+            self.assertGreaterEqual(start, 0)
+            for index in range(start, start + len(chunk)):
+                covered[index] = True
+            cursor = max(cursor, start + len(chunk) - 40)
+        self.assertTrue(all(covered))
 
-chunks = create_chunks(
-    sample_paragraphs,
-    chunk_size=200,
-    overlap=30
-)
+    def test_paragraph_chunking_keeps_each_nonempty_block(self):
+        chunks = create_chunks(
+            ["first paragraph", "", "second paragraph"],
+            chunk_size=40,
+            overlap=5,
+        )
+        self.assertEqual(len(chunks), 1)
+        self.assertIn("first paragraph", chunks[0])
+        self.assertIn("second paragraph", chunks[0])
 
-print("\n========== CHUNKING TEST ==========\n")
+    def test_invalid_chunk_parameters_raise(self):
+        for size, overlap in ((0, 0), (10, -1), (10, 10)):
+            with self.subTest(size=size, overlap=overlap):
+                with self.assertRaises(ValueError):
+                    create_chunks(["text"], chunk_size=size, overlap=overlap)
 
-for index, chunk in enumerate(chunks):
-    print(f"\nChunk {index + 1}")
-    print("Characters:", len(chunk))
-    print("Content:", chunk)
-    print("----------------------------------")
 
-assert all(len(chunk) <= 200 for chunk in chunks)
-
-print("\nSUCCESS: All chunks are within the size limit!")
+if __name__ == "__main__":
+    unittest.main()

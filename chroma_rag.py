@@ -1,3 +1,5 @@
+"""MANUAL DATABASE-WRITING UTILITY: upserts into ./chroma_db/document_chunks."""
+
 import chromadb
 from chromadb.utils.embedding_functions import (
     SentenceTransformerEmbeddingFunction
