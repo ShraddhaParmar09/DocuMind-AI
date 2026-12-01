@@ -47,9 +47,8 @@ class _LazyDefaultCollection:
 
     def _get(self):
         if self._collection is None:
-            self._collection = create_collection(
-                path=os.path.join(".", "chroma_db")
-            )
+            db_path = os.environ.get("DOCUMIND_CHROMA_PATH") or os.path.join(".", "chroma_db")
+            self._collection = create_collection(path=db_path)
         return self._collection
 
     def __getattr__(self, name):

@@ -1,0 +1,38 @@
+{
+  "generated_at_utc": "2026-12-01T17:43:37.432298+00:00",
+  "command": "python evaluate_retrieval.py",
+  "k": 3,
+  "similarity_threshold": 0.3,
+  "storage": "isolated temporary Chroma collection",
+  "metrics": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "mrr": 1.0,
+    "results": [
+      {
+        "question": "What does RAG stand for?",
+        "precision": 1.0,
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "question": "What are embeddings?",
+        "precision": 1.0,
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "question": "What do Python functions help organize?",
+        "precision": 1.0,
+        "recall": 1.0,
+        "mrr": 1.0
+      },
+      {
+        "question": "What is machine learning?",
+        "precision": 1.0,
+        "recall": 1.0,
+        "mrr": 1.0
+      }
+    ]
+  }
+}

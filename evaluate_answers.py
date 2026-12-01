@@ -600,7 +600,9 @@ def evaluate(quick=False, repeat=1):
     print(f"Final run hallucination-free rate: {summary['hallucination_free_rate']:.1%}")
     print(f"Final run mean latency: {summary['mean_latency_seconds']:.2f}s")
     print(f"Total elapsed time: {total_elapsed:.2f}s")
+    run_snapshots = [dict(item) for item in run_summaries]
     summary["repeated_runs"] = aggregate
+    summary["run_summaries"] = run_snapshots
     summary["model_info"] = {
         "model": "qwen2.5:3b",
         "timeout_seconds": OLLAMA_TIMEOUT_SECONDS,

@@ -659,6 +659,22 @@ class Phase3RegressionTests(unittest.TestCase):
         self.assertNotIn('"evidence_quote": "Python is a high-level programming language."', fallback_prompt)
         self.assertTrue(pipeline._is_placeholder_claim("<concise answer to a supported part of the question>"))
 
+    def test_lazy_default_collection_honors_documind_chroma_path_override(self):
+        lazy = pipeline._LazyDefaultCollection()
+        sentinel = object()
+        with patch.dict("os.environ", {"DOCUMIND_CHROMA_PATH": "C:/temp/isolated_demo_db"}), patch.object(
+            pipeline, "create_collection", return_value=sentinel
+        ) as create_col:
+            self.assertIs(lazy._get(), sentinel)
+            create_col.assert_called_once_with(path="C:/temp/isolated_demo_db")
+
+        lazy_default = pipeline._LazyDefaultCollection()
+        with patch.dict("os.environ", {}, clear=True), patch.object(
+            pipeline, "create_collection", return_value=sentinel
+        ) as create_col:
+            self.assertIs(lazy_default._get(), sentinel)
+            create_col.assert_called_once_with(path=pipeline.os.path.join(".", "chroma_db"))
+
 
 if __name__ == "__main__":
     unittest.main()

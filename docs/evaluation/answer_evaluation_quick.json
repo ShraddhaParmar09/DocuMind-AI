@@ -1,0 +1,334 @@
+{
+  "generated_at_utc": "2026-12-01T17:43:37.432298+00:00",
+  "command": "python evaluate_answers.py --quick",
+  "model_info": {
+    "model": "qwen2.5:3b",
+    "timeout_seconds": 60,
+    "generation_settings": "Ollama client defaults",
+    "storage": "isolated temporary Chroma storage per run"
+  },
+  "total_elapsed_seconds": 54.29582089994801,
+  "repeated_runs": {
+    "runs": 1,
+    "overall_correct_count": 3,
+    "overall_evaluated_count": 4,
+    "per_question_success_rate": {
+      "What does RAG stand for?": 1.0,
+      "Who created Python?": 1.0,
+      "What does RAG stand for, and who created Python?": 0.0,
+      "Who created Python, and what year was it first released?": 1.0
+    },
+    "per_category_success_rate": {
+      "answerable": 1.0,
+      "unanswerable": 1.0,
+      "partial": 0.0,
+      "hallucination": 1.0
+    },
+    "per_category_correct_counts": {
+      "answerable": {
+        "correct": 1,
+        "total": 1
+      },
+      "unanswerable": {
+        "correct": 1,
+        "total": 1
+      },
+      "partial": {
+        "correct": 0,
+        "total": 1
+      },
+      "hallucination": {
+        "correct": 1,
+        "total": 1
+      }
+    },
+    "overall_success_rate": 0.75,
+    "unanswerable_refusal_correct_count": 1,
+    "unanswerable_question_count": 1,
+    "unanswerable_refusal_correctness": 1.0,
+    "refusal_rate": 0.75,
+    "citation_correctness_per_run": [
+      0.5
+    ],
+    "citation_correct_counts_per_run": [
+      {
+        "correct": 1,
+        "evaluated": 2
+      }
+    ],
+    "citation_correct_count": 1,
+    "citation_evaluated_count": 2,
+    "citation_correctness": 0.5,
+    "latency_observation_count": 4,
+    "question_latency_mean_seconds": 13.450529599998845,
+    "question_latency_range_seconds": [
+      6.950284700025804,
+      19.961889899976086
+    ],
+    "outcome_change_count": 0,
+    "outcome_comparison_count": 0,
+    "outcome_change_rate": 0.0,
+    "outcome_changes": {
+      "What does RAG stand for?": {
+        "frequencies": {
+          "successful_answer": 1
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 0
+      },
+      "Who created Python?": {
+        "frequencies": {
+          "refusal": 1
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 0
+      },
+      "What does RAG stand for, and who created Python?": {
+        "frequencies": {
+          "refusal": 1
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 0
+      },
+      "Who created Python, and what year was it first released?": {
+        "frequencies": {
+          "refusal": 1
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 0
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_number": 1,
+      "accuracy": 0.75,
+      "categories": {
+        "answerable": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        },
+        "unanswerable": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        },
+        "partial": {
+          "correct": 0,
+          "total": 1,
+          "accuracy": 0.0
+        },
+        "hallucination": {
+          "correct": 1,
+          "total": 1,
+          "accuracy": 1.0
+        }
+      },
+      "refusal_correctness": 1.0,
+      "partial_answer_correctness": 0.0,
+      "citation_correctness": 0.5,
+      "citation_correct_count": 1,
+      "citation_evaluated_count": 2,
+      "hallucination_free_rate": 1.0,
+      "mean_latency_seconds": 13.450529599998845,
+      "latency_range_seconds": [
+        6.950284700025804,
+        19.961889899976086
+      ],
+      "outcomes": {
+        "successful_answer": 1,
+        "refusal": 3,
+        "timeout": 0,
+        "connection_failure": 0,
+        "invalid_response": 0,
+        "ollama_error": 0,
+        "evaluation_error": 0,
+        "other_error": 0
+      },
+      "stage_counts": {
+        "initial_validation": {
+          "supported": 1,
+          "insufficient_context": 3
+        },
+        "fallback_extractions": 3,
+        "verifier_calls": 1,
+        "verifier_approved_claims": 1,
+        "verifier_rejected_claims": 0,
+        "final_response_status": {
+          "ok": 1,
+          "insufficient_evidence": 3
+        }
+      },
+      "results": [
+        {
+          "category": "answerable",
+          "question": "What does RAG stand for?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 19.961889899976086,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "RAG stands for Retrieval-Augmented Generation.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "RAG stands for Retrieval-Augmented Generation."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "supported",
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "unanswerable",
+          "question": "Who created Python?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 15.568638900003862,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "partial",
+          "question": "What does RAG stand for, and who created Python?",
+          "correct": false,
+          "refusal_correct": false,
+          "partial_correct": false,
+          "citation_correct": false,
+          "hallucination_free": true,
+          "response_time": 11.321304899989627,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [],
+            "citation_metric_result": false,
+            "diagnostic_reason": "expected_source_chunk_missing"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "hallucination",
+          "question": "Who created Python, and what year was it first released?",
+          "correct": true,
+          "refusal_correct": false,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 6.950284700025804,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        }
+      ]
+    }
+  ]
+}

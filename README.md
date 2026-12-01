@@ -1,167 +1,355 @@
+<div align="center">
+
 # DocuMind AI
 
-DocuMind AI is a local, privacy-preserving Retrieval-Augmented Generation (RAG) application for question answering over uploaded `.txt` and `.pdf` documents. It pairs local semantic retrieval in ChromaDB with multi-stage evidence validation in Ollama so returned answers include only claims backed by exact retrieved quotes and verified against their source chunks.
+**Ask your documents. Get evidence-backed answers.**
 
-## v1.0 Scope
+An evidence-grounded Retrieval-Augmented Generation (RAG) application built with Python, Streamlit, ChromaDB, sentence-transformers, and Ollama.
 
-- **Document Ingestion**: Upload `.txt` (UTF-8 / UTF-8-SIG) and `.pdf` files (`pypdf` per-page extraction with `[PAGE_NUMBER: N]` markers) and reject files with no readable text.
-- **Paragraph-Aware Chunking**: Split text by page and paragraph (`chunk_size=1000`, `overlap=150`) with oversized-block character splitting and deterministic SHA-256 chunk IDs.
-- **Embeddings & Vector Storage**: Local `sentence-transformers/all-MiniLM-L6-v2` embeddings persisted in ChromaDB (`./chroma_db`, collection `document_chunks_multi`, cosine space).
-- **Semantic Retrieval & Source Diversity**: Cosine similarity filtering (`similarity_threshold=0.30` in app and evaluations) followed by round-robin source diversity across documents and similarity re-ranking (`k=3` in app and evaluations).
-- **Multi-Document Question Answering & Citations**: Expandable source cards showing filename, PDF page number or chunk index, similarity score, retrieved text, and the specific verified claims supported by each chunk.
-- **Evidence-Based Claim Validation**: Multi-stage pipeline (generation -> initial validator -> optional partial recheck -> fallback evidence extraction -> deterministic unique quote/chunk matching -> independent claim-to-evidence verifier).
-- **Safe Partial Answers, Refusals & Error Handling**: Fail-closed behavior on missing evidence, unverified claims, malformed JSON/verifier responses, or Ollama connection/timeout errors.
-- **Document Management & Chat UI**: Streamlit interface (`app.py`) with sidebar document listing, chunk counts, per-document deletion, collision-safe upload IDs, and status-aware chat history.
-- **Automated Tests & Isolated Evaluations**: Mocked unit/regression tests and real-Ollama evaluation scripts using disposable temporary Chroma directories.
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.66.1-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![ChromaDB](https://img.shields.io/badge/ChromaDB-1.5.9-6366F1?style=flat-square)
+![Ollama](https://img.shields.io/badge/Ollama-qwen2.5%3A3b-0B1020?style=flat-square)
 
-## Architecture & Data Flow
+[Overview](#overview) • [Demo](#demo) • [Features](#features) • [Architecture](#architecture) • [Evaluation](#evaluation) • [Getting Started](#getting-started) • [Known Limitations](#known-limitations)
+
+<br />
+
+<img src="docs/assets/screenshots/05-evidence-citations.png" alt="DocuMind AI answering a question with expanded source citations and supported claims" width="90%" />
+
+</div>
+
+---
+
+## Table of Contents
+
+- [Overview](#overview)
+- [Demo](#demo)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Evaluation](#evaluation)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Usage](#usage)
+- [Testing & Evaluation](#testing--evaluation)
+- [Project Structure](#project-structure)
+- [Known Limitations](#known-limitations)
+- [Roadmap](#roadmap)
+- [License](#license)
+
+---
+
+## Overview
+
+DocuMind AI is a local document question-answering application designed around **fail-closed evidence verification**. Instead of trusting a language model's raw response, every answer passes through deterministic quote-to-chunk matching and an independent entailment verifier before reaching the user.
+
+### Why It Exists
+
+Standard RAG prototypes often leak unsupported claims when retrieved context only partially covers a question or when a small local LLM fills gaps from pretrained memory. DocuMind AI addresses this by separating **draft generation** from **evidence extraction**, **unique chunk resolution**, and **independent claim verification**:
+
+- **Grounded output only**: Sentences that cannot be traced to an exact, unambiguous quotation inside one specific retrieved chunk are dropped before display.
+- **Explicit uncertainty**: Unanswerable questions return a clear refusal, and partially answerable questions surface only verified claims paired with a fixed missing-information notice.
+- **Inspectable citations**: Every supported claim is linked directly to its source filename, PDF page or chunk index, cosine similarity score, and retrieved chunk text.
+
+---
+
+## Demo
+
+End-to-end local workflow captured from the running Streamlit interface using synthetic demonstration documents in an isolated temporary ChromaDB directory:
+
+<div align="center">
+  <img src="docs/assets/screenshots/documind-demo.gif" alt="DocuMind AI workflow: upload documents, ask a question, inspect citations, and safely refuse unanswerable queries" width="85%" />
+</div>
+
+### Application Screenshots
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/screenshots/01-app-overview.png" alt="DocuMind AI landing view" />
+      <p align="center"><sub><b>1. Application Overview</b> — Clean Streamlit chat workspace and sidebar controls.</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/screenshots/02-document-upload.png" alt="Uploading synthetic TXT documents" />
+      <p align="center"><sub><b>2. Document Upload</b> — Multi-file TXT and PDF upload in the sidebar.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/screenshots/03-document-library.png" alt="Indexed document library with chunk counts" />
+      <p align="center"><sub><b>3. Indexed Document Library</b> — Indexing confirmations, per-file chunk counts, and total stored chunks.</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/screenshots/04-question-answering.png" alt="Question answering with verified response" />
+      <p align="center"><sub><b>4. Question Answering</b> — Verified claims assembled from retrieved context with source cards.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/screenshots/05-evidence-citations.png" alt="Expanded source citation card" />
+      <p align="center"><sub><b>5. Source Citations</b> — Expanded chunk view showing similarity score, retrieved text, and <code>supports_claims</code>.</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/assets/screenshots/06-safe-refusal.png" alt="Safe refusal on an unanswerable question" />
+      <p align="center"><sub><b>6. Safe Refusal</b> — Out-of-scope questions fail closed with a clear status banner and zero hallucinated facts.</sub></p>
+    </td>
+  </tr>
+</table>
+
+---
+
+## Features
+
+All capabilities listed below are implemented and verified in DocuMind AI v1.0:
+
+- **PDF and TXT Upload**: Accepts `.txt` (UTF-8 / UTF-8-SIG) and `.pdf` uploads (`pypdf`), rejects empty or unreadable files via `has_readable_content`, and disambiguates filename collisions with SHA-256 content hashes (`choose_upload_source_id`).
+- **Page-Aware Chunking**: Preserves `[PAGE_NUMBER: N]` boundaries for PDFs and splits paragraphs with `chunk_size=1000` and `overlap=150` (falling back to bounded character splitting on unbroken blocks).
+- **Local Embeddings & Vector Storage**: Embeds chunks with `sentence-transformers/all-MiniLM-L6-v2` and stores them in persistent ChromaDB (`./chroma_db`, cosine space, collection `document_chunks_multi`), cleaning up stale chunks on re-index.
+- **Similarity Filtering & Source Diversity**: `retrieve_chunks` filters candidates by `similarity >= similarity_threshold` (`0.30` in app and evaluations), applies round-robin source diversity across indexed files, and restores similarity ranking for the top `k` (`3`) chunks.
+- **Local LLM Generation & Multi-Stage Validation**: Uses `ollama.chat` (`qwen2.5:3b`) for draft generation, initial claim validation, conditional partial recheck, and fallback evidence extraction to recover supported subparts even when an earlier stage already mapped one claim.
+- **Deterministic Quote & Evidence-ID Checks**: `_resolve_claim_evidence` enforces non-empty claim/quote/ID fields, whitespace/case-normalized exact substring matching inside **exactly one** retrieved chunk, matching `evidence_id`, placeholder rejection, and claim deduplication.
+- **Independent Evidence Verifier**: Sends every surviving candidate to a separate `qwen2.5:3b` entailment check and fails closed (`invalid_model_response`) on malformed or inconsistent verifier JSON.
+- **Safe Partial Answers & Refusals**: Constructs responses strictly from verifier-approved claims, appends a fixed missing-information notice whenever parts are unverified or missing, and renders status-aware UI alerts (`ok`, `insufficient_evidence`, `unsupported_claims`, `ollama_unavailable`, `invalid_model_response`, `ollama_error`).
+- **Document Management & Chat History**: Lists indexed documents with chunk counts, supports per-document deletion (`delete_document`), and persists message status and citations in Streamlit session state.
+- **Automated Tests & Reproducible Evaluations**: Includes 69 unit/regression tests and isolated temporary-ChromaDB evaluation scripts with exportable JSON reports and reproducible PNG charts.
+
+---
+
+## Architecture
 
 ```mermaid
 flowchart TD
-    A["Upload TXT / PDF (app.py)"] --> B["Extract Text & Page Markers"]
-    B --> C{"Readable text?"}
-    C -- No --> C1["Warn & Skip"]
-    C -- Yes --> D["Chunking (1000 chars, 150 overlap) & SHA-256 IDs"]
-    D --> E["ChromaDB + all-MiniLM-L6-v2 (./chroma_db)"]
+    U["Sidebar Upload (.txt / .pdf)"] --> E["extract_text + Page Markers"]
+    E --> G{"has_readable_content?"}
+    G -- "No" --> W["Warn & Skip"]
+    G -- "Yes" --> C["index_document: Page & Paragraph Chunking (1000 / 150)"]
+    C --> DB["ChromaDB + all-MiniLM-L6-v2"]
 
-    Q["User Question"] --> R["retrieve_chunks (threshold >= 0.30, source diversity, top k)"]
-    E --> R
-    R --> R0{"Any valid chunks?"}
-    R0 -- No --> REF["Refusal (insufficient_evidence)"]
-    R0 -- Yes --> G["Ollama qwen2.5:3b: Draft Answer"]
-    G --> V["Initial Validator (JSON claims + quotes)"]
-    V --> RC{"Needs recheck?"}
-    RC -- Yes --> REC["Partial Recheck"]
-    RC -- No --> FB{"Recovery needed?"}
+    Q["User Question (app.py)"] --> R["retrieve_chunks (threshold >= 0.30, source diversity, top k=3)"]
+    DB --> R
+    R --> R0{"Valid chunks retrieved?"}
+    R0 -- "No" --> REF["Refusal (insufficient_evidence)"]
+    R0 -- "Yes" --> GEN["Ollama qwen2.5:3b: Draft Answer"]
+    GEN --> VAL["Initial Validator (JSON claims, evidence_id, quote)"]
+    VAL --> RC{"Needs recheck?"}
+    RC -- "Yes" --> REC["Partial Recheck (re-examine draft)"]
+    RC -- "No" --> FB{"Recovery needed?"}
     REC --> FB
-    FB -- Yes --> EXT["Fallback Evidence Extractor"]
-    FB -- No --> QM["Deterministic Quote & Unique Chunk Matcher"]
+    FB -- "Yes" --> EXT["Fallback Evidence Extractor (all labeled chunks)"]
+    FB -- "No" --> QM["Deterministic Quote & Unique Chunk Matcher (_resolve_claim_evidence)"]
     EXT --> QM
-    QM --> VER["Independent Claim Verifier (qwen2.5:3b)"]
-    VER --> OUT{"Verified claims?"}
-    OUT -- Yes --> ANS["Verified Answer + Missing-Part Caveat + Citations"]
-    OUT -- No --> REF2["Fail-Closed Refusal / Error Status"]
+    QM --> VER["Independent Claim Verifier (qwen2.5:3b JSON checks)"]
+    VER --> OUT{"Approved claims > 0?"}
+    OUT -- "Yes" --> ANS["Verified Claims + Missing-Part Caveat + Source Citations"]
+    OUT -- "No" --> FAIL["Fail-Closed Refusal or Error Status"]
 ```
 
-### How Citations and Evidence Validation Work
+### How Grounding & Verification Work
 
-1. **Draft Generation**: `answer_question` retrieves up to `k` chunks passing `similarity_threshold`, labels them `E1`, `E2`, ..., and prompts `qwen2.5:3b` to answer using only the supplied context.
-2. **Claim & Quote Extraction**:
-   - The **initial validator** breaks the answer into individual verbatim claims, each paired with one `evidence_id` and an exact contiguous `evidence_quote`.
-   - If the validator returns `unsupported`, or returns `partial`/`insufficient_context` with invalid quotes, **partial recheck** re-examines the generated answer.
-   - Whenever recovery is needed (`partial`, `insufficient_context`, `unsupported`, or refusal/missing-information text), the **fallback evidence extractor** inspects all labeled retrieved chunks to recover any supported subparts omitted earlier—even if another claim already mapped.
-3. **Deterministic Quote & Chunk Resolution** (`_resolve_claim_evidence`):
-   - Normalizes whitespace and case (preserving punctuation and Unicode).
-   - Rejects quotes that are missing, appear more than once across chunks (`ambiguous_quote`), or cite the wrong `evidence_id` (`evidence_id_mismatch`).
-   - Rejects placeholder claims and deduplicates repeated claims before verification.
-4. **Independent Claim Verification**:
-   - Every surviving candidate is sent to an independent `qwen2.5:3b` verifier call that checks whether the specific chunk text directly entails the claim.
-   - Malformed or inconsistent verifier responses fail closed with `invalid_model_response`.
-   - Only verifier-approved claims are joined into the final answer and attached to `sources` via `supports_claims`. If any part was missing, unsupported, or rejected, a fixed caveat is appended.
+1. **Labeled Context**: Retrieved chunks are labeled `E1`, `E2`, ... with source name, chunk index, and optional PDF page number.
+2. **Untrusted Extraction**: Initial validation, conditional recheck, and fallback extraction propose structured `(claim, evidence_id, evidence_quote)` candidates. Fallback extraction runs whenever `recovery_needed` is true so a second supported subpart can still be recovered even if an earlier claim already mapped.
+3. **Deterministic Resolution**: `_resolve_claim_evidence` rejects missing quotes, paraphrased quotes (`quote_not_found`), quotes matching multiple chunks (`ambiguous_quote`), and mismatched chunk IDs (`evidence_id_mismatch`). Surviving claims are deduplicated before verification.
+4. **Independent Verification**: A separate verifier call evaluates whether each candidate's specific chunk text directly entails the claim. Only verifier-approved claims appear in the final answer and `sources[*].supports_claims`.
 
-## Technologies Used
+---
 
-- **UI**: Streamlit (`1.66.1`)
-- **Vector Store**: ChromaDB (`1.5.9`)
-- **Embeddings**: Sentence Transformers (`5.3.0`, `sentence-transformers/all-MiniLM-L6-v2`)
-- **Local LLM Runtime**: Ollama (`0.6.3`, `qwen2.5:3b`)
-- **PDF Parsing**: pypdf (`6.21.4`)
+## Evaluation
 
-## Installation & Setup
+All quantitative metrics below were measured on **2026-12-01** against isolated temporary ChromaDB collections (`evaluation_utils.EVALUATION_DOCUMENTS`) using `qwen2.5:3b` and `all-MiniLM-L6-v2`. Raw JSON outputs and methodology are stored in [docs/evaluation/](docs/evaluation/methodology.md).
 
-1. Create and activate a Python virtual environment (Python 3.12 recommended):
+> **Note on test vs. evaluation metrics**: The 69 unit and regression tests verify deterministic pipeline logic with mocks and in-memory doubles; they do not measure LLM accuracy. Real model behavior is measured solely by the isolated evaluation scripts below.
+
+### Latest Verified Summary (`2026-12-01`)
+
+| Evaluation Suite | Command | Key Result |
+| :--- | :--- | :--- |
+| **Full Answer Eval (2 runs, n=24)** | `python evaluate_answers.py --repeat 2` | **17/24 (70.8%)** overall \| **0** timeouts or model errors |
+| Answerable | `evaluate_answers.py --repeat 2` | **8/8 (100.0%)** |
+| Unanswerable (Refusal) | `evaluate_answers.py --repeat 2` | **8/8 (100.0%)** |
+| Partial-Answer | `evaluate_answers.py --repeat 2` | **1/8 (12.5%)** |
+| Citation Correctness | `evaluate_answers.py --repeat 2` | **9/16 (56.2%)** expected-citation cases (`8/8` answerable, `1/8` partial) |
+| Latency & Run-to-Run Stability | `evaluate_answers.py --repeat 2` | Mean **7.10s** (`0.01–16.68s`) \| **1/12 (8.3%)** outcome transitions |
+| **Quick Answer Eval (n=4)** | `python evaluate_answers.py --quick` | **3/4 (75.0%)** (`1/1` answerable, `1/1` unanswerable, `1/1` hallucination, `0/1` partial) |
+| **Semantic Retrieval (k=3, 0.30)** | `python evaluate_retrieval.py` | Precision@3 **1.000** \| Recall@3 **1.000** \| MRR **1.000** |
+| **Threshold Sweep (k=3)** | `python evaluate_thresholds.py` | Optimal plateau at **0.30** & **0.40** (`1.000 / 1.000 / 1.000`) |
+
+### Evaluation Charts
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/evaluation/01_category_performance.png" alt="Answer evaluation performance by category with numerators and denominators" />
+    </td>
+    <td width="50%">
+      <img src="docs/assets/evaluation/02_citation_correctness.png" alt="Citation correctness across expected-citation cases" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/evaluation/03_retrieval_metrics.png" alt="Retrieval Precision@3, Recall@3, and MRR" />
+    </td>
+    <td width="50%">
+      <img src="docs/assets/evaluation/04_threshold_comparison.png" alt="Similarity threshold comparison from 0.20 to 0.50" />
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/assets/evaluation/05_latency_distribution.png" alt="Per-question evaluation latency across two runs" />
+    </td>
+    <td width="50%">
+      <img src="docs/assets/evaluation/06_repeated_run_consistency.png" alt="Repeated-run outcome consistency matrix" />
+    </td>
+  </tr>
+</table>
+
+See [docs/evaluation/methodology.md](docs/evaluation/methodology.md) for metric definitions, dataset scope, and chart regeneration instructions.
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Version / Model |
+| :--- | :--- | :--- |
+| **Web UI** | Streamlit | `1.66.1` |
+| **Vector Database** | ChromaDB | `1.5.9` (`hnsw:space=cosine`) |
+| **Embeddings** | Sentence Transformers | `5.3.0` (`sentence-transformers/all-MiniLM-L6-v2`) |
+| **Local LLM** | Ollama | `0.6.3` (`qwen2.5:3b`) |
+| **PDF Extraction** | pypdf | `6.21.4` |
+| **Evaluation Charts** | Pillow | `13.0.0` (bundled via Streamlit) |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.12+
+- [Ollama](https://ollama.com/) installed and running locally
+
+### Installation (Windows PowerShell)
 
 ```powershell
+git clone https://github.com/ShraddhaParmar09/DocuMind-AI.git
+cd DocuMind-AI
+
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
 
-2. Install dependencies:
-
-```powershell
 pip install -r requirements.txt
-```
-
-3. Install [Ollama](https://ollama.com/) and pull the model used by the pipeline:
-
-```powershell
 ollama pull qwen2.5:3b
 ```
 
-4. Ensure the Ollama service is running before querying documents in the app or running answer evaluations.
+---
 
-## Running the Application
+## Usage
+
+Start the Streamlit application:
 
 ```powershell
 streamlit run app.py
 ```
 
-1. In the sidebar under **Add documents**, upload one or more `.txt` or `.pdf` files and click **Index documents**.
-2. Inspect indexed files and chunk counts under **Indexed documents**, or delete individual documents as needed.
-3. Ask questions in the chat input. Expand **Sources** below an answer to view the cited PDF page or chunk index, similarity score, retrieved text, and supported claims.
+1. **Upload & Index**: Use **Add documents** in the sidebar to upload `.txt` or `.pdf` files, then click **Index documents**.
+2. **Manage Library**: View indexed files and chunk counts under **Indexed documents**, or expand an entry to delete it from the collection.
+3. **Ask Questions**: Enter a question in the chat bar. Verified answers render with expandable **Sources** showing filename, PDF page or chunk index, similarity score, chunk text, and `supports_claims`.
+4. **Optional Isolated Demo Store**: Set `DOCUMIND_CHROMA_PATH` before launching Streamlit to point the app at a separate directory without modifying `./chroma_db`:
 
-The Streamlit app uses the persistent `./chroma_db` directory and collection `document_chunks_multi`.
+```powershell
+$env:DOCUMIND_CHROMA_PATH = "$env:TEMP\documind-demo-db"
+streamlit run app.py
+```
 
-## Running Tests
+---
 
-Run the full automated unit and regression test suite with:
+## Testing & Evaluation
+
+### Automated Unit & Regression Tests
 
 ```powershell
 python -m unittest discover -v
 ```
 
-Test modules:
+Runs 69 tests across `test_chunking.py`, `test_document_management.py`, `test_retrieval_improvement.py`, `test_evaluation_metrics.py`, `test_phase2_regressions.py`, and `test_phase3_regressions.py` using mocks and in-memory doubles without opening `./chroma_db`.
 
-- `test_chunking.py` — paragraph chunking, overlap, oversized blocks, and parameter validation.
-- `test_document_management.py` — PDF page metadata, document listing/counting/deletion, and upload filename collision IDs.
-- `test_retrieval_improvement.py` — similarity threshold filtering and round-robin source diversity.
-- `test_evaluation_metrics.py` — citation matching, retrieval metrics, repeated-run aggregation, temporary collection cleanup, and embeddings fixture sufficiency.
-- `test_phase2_regressions.py` — empty-file guards, Ollama/JSON error handling, quote matching, independent verifier enforcement, and chat history status rendering.
-- `test_phase3_regressions.py` — multi-subpart fallback recovery when one claim already maps, duplicate/bad-ID/ambiguous/malformed fallback handling, opt-in stage diagnostics, prompt rules, and neutral fallback schema behavior.
-
-All tests use in-memory collection doubles, mocks, or temporary files; running them does not open or modify `./chroma_db`.
-
-## Running Evaluations
-
-These scripts evaluate real embeddings and/or real local Ollama (`qwen2.5:3b`) responses using fixed fixtures from `evaluation_utils.py` inside isolated temporary Chroma directories that are deleted on exit (never touching `./chroma_db`):
+### Isolated Real-Model Evaluations
 
 ```powershell
 python evaluate_answers.py --quick
-python evaluate_answers.py
 python evaluate_answers.py --repeat 2
 python evaluate_retrieval.py
 python evaluate_thresholds.py
 python evaluate.py
 ```
 
-- `evaluate_answers.py --quick`: runs 4 representative cases (`answerable`, `unanswerable`, `partial`, and `hallucination`).
-- `evaluate_answers.py` (optional `--repeat N`): runs the full 12-case dataset (`4 answerable`, `4 unanswerable`, `4 partial`) with a 60-second per-request Ollama timeout and reports per-category accuracy, citation correctness, refusal rate, latency, and run-to-run outcome changes.
-- `evaluate_retrieval.py` & `evaluate_thresholds.py`: report Precision@K, Recall@K, and MRR across retrieval configurations.
-- `evaluate.py`: runs both full answer evaluation and retrieval evaluation.
+### Reproducing Evaluation JSON & Charts
+
+```powershell
+python scripts/export_evaluation_results.py --overwrite
+python scripts/generate_evaluation_charts.py
+```
+
+---
+
+## Project Structure
+
+```text
+DocuMind-AI/
+├── app.py                              # Streamlit UI, upload, chat history, citations
+├── rag_pipeline.py                     # Chunking, indexing, retrieval, validation & verifier
+├── evaluation_utils.py                 # Isolated temporary Chroma fixtures & metric helpers
+├── evaluate_answers.py                 # Answer, refusal, partial & citation evaluation CLI
+├── evaluate_retrieval.py               # Retrieval Precision@K, Recall@K, MRR CLI
+├── evaluate_thresholds.py              # Similarity threshold comparison CLI
+├── evaluate.py                         # Combined answer + retrieval evaluation runner
+├── scripts/
+│   ├── export_evaluation_results.py    # Exports isolated evaluation runs to JSON
+│   └── generate_evaluation_charts.py   # Renders PNG charts from saved evaluation JSON
+├── docs/
+│   ├── evaluation/                     # Saved JSON artifacts & methodology.md
+│   └── assets/
+│       ├── evaluation/                 # Generated evaluation PNG charts
+│       └── screenshots/                # Real Streamlit UI screenshots & workflow GIF
+├── test_*.py                           # Unit and Phase 2 / Phase 3 regression tests
+├── rag_test_support.py                 # In-memory collection test double
+└── requirements.txt                    # Pinned Python dependencies
+```
+
+---
 
 ## Known Limitations
 
-- **Small Local Model Conservatism & Latency**: `qwen2.5:3b` can conservatively refuse mixed/partial questions instead of isolating the answerable subpart, and multi-stage CPU inference takes several seconds per question (cold model loads can exceed the 60s evaluation timeout).
-- **Strict Substring Quote Matching**: Valid paraphrases are rejected if the validator fails to copy an exact contiguous substring from a single chunk, or if identical text appears in multiple retrieved chunks (`ambiguous_quote`).
-- **Semantic-Only Retrieval**: v1.0 relies solely on dense cosine similarity (`all-MiniLM-L6-v2`) without lexical/keyword matching.
-- **Text-Based PDFs Only**: `pypdf` extracts embedded text; scanned image PDFs without a text layer produce no readable content.
-- **Small Evaluation Corpus**: Built-in evaluation metrics reflect a small fixed fixture set (`rag_notes.txt` and `python_notes.txt`) rather than large-scale domain benchmarks.
+- **Conservative Partial-Answer Behavior**: On mixed questions containing both an answerable subpart and an unanswerable subpart, `qwen2.5:3b` frequently returns `insufficient_context` during generation/validation/fallback rather than isolating the supported half (**1/8 (12.5%)** in the 2-run evaluation). This fails safely without hallucinating, but reduces partial-answer recall.
+- **Citation Correctness Tied to Answered Cases**: Because expected-citation cases include both `answerable` and `partial` questions, overall citation correctness is **9/16 (56.2%)** (`8/8` on answerable cases vs. `1/8` on partial cases where the model refused).
+- **CPU Inference Latency**: Multi-stage local inference with `qwen2.5:3b` averaged **7.10s** per question across 24 warm runs (up to `16.68s`), and cold model loads on CPU can approach or exceed the 60s evaluation timeout.
+- **Strict Substring Quote Matching**: `_resolve_claim_evidence` requires an exact whitespace/case-normalized substring inside a single unique chunk. Valid paraphrases or quotes duplicated identically across chunks (`ambiguous_quote`) are rejected.
+- **Dense-Only Retrieval**: v1.0 uses cosine similarity over `all-MiniLM-L6-v2` embeddings without lexical/BM25 keyword matching.
+- **Text-Layer-Only PDF Extraction**: `pypdf` extracts embedded text only; scanned image PDFs without a text layer yield no readable content.
+- **Small Evaluation Corpus**: Evaluation scripts measure behavior on two fixed synthetic documents (`rag_notes.txt`, `python_notes.txt`) rather than large domain benchmarks.
 
-## Future Plans (v2.0)
+---
 
-- Hybrid retrieval (combining dense embeddings with BM25 lexical search) and cross-encoder reranking.
-- Configurable LLM/embedding model selection and streaming responses in the UI.
-- OCR support for scanned PDFs and broader document format support.
-- Expanded multi-document and multi-hop evaluation benchmarks.
+## Roadmap
 
-## Database-Writing & Legacy Utilities
+### v1.0 (Completed)
 
-The scripts below interact with persistent `./chroma_db` collections or are early learning scripts; do **not** run them as tests:
+- [x] PDF and TXT ingestion with empty-file guards and collision-safe upload IDs
+- [x] Page-aware paragraph chunking (`1000 / 150`) and ChromaDB storage
+- [x] Similarity-filtered semantic retrieval with round-robin source diversity
+- [x] Multi-stage claim validation, partial fallback recovery, deterministic quote/ID checks, and independent verifier
+- [x] Status-aware Streamlit chat UI with expandable citations and document deletion
+- [x] Isolated evaluation suite, reproducible JSON/charts, and 69 unit/regression tests
 
-- `app.py` — indexes uploaded files and deletes selected documents in `document_chunks_multi`.
-- `check_documents.py` — indexes fixture files into the default persistent collection.
-- `chroma_rag.py` — upserts into the persistent `document_chunks` collection.
-- `rag_chat.py` — deletes and recreates `document_chunks` before indexing.
-- `rag_pipeline_backup.py` — legacy backup whose `answer_question` deletes and recreates `document_chunks`.
-- `main.py` — early keyword-chunking learning script (`data/sample_notes.txt`).
-- `chroma_test.py`, `embedding_test.py`, `similarity_test.py`, `ollama_test.py`, `inspect_chunks.py`, `inspect_eval_chunks.py`, `semantic_search.py` — manual experiment/inspection scripts.
+### v2.0 (Planned — Not Implemented)
+
+- [ ] Hybrid BM25 + dense vector retrieval
+- [ ] Cross-encoder reranking for retrieved chunks
+- [ ] Conversational multi-turn retrieval
+- [ ] Multi-document comparison workflows
+- [ ] Improved PDF table and layout extraction
+- [ ] DOCX and Markdown ingestion support
+
+---
+
+## License
+
+No `LICENSE` file is currently included in this repository. All rights remain with the repository author unless an explicit license is added.

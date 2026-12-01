@@ -1,0 +1,1379 @@
+{
+  "generated_at_utc": "2026-12-01T17:43:37.432298+00:00",
+  "command": "python evaluate_answers.py --repeat 2",
+  "model_info": {
+    "model": "qwen2.5:3b",
+    "timeout_seconds": 60,
+    "generation_settings": "Ollama client defaults",
+    "storage": "isolated temporary Chroma storage per run"
+  },
+  "total_elapsed_seconds": 171.20493199996417,
+  "repeated_runs": {
+    "runs": 2,
+    "overall_correct_count": 17,
+    "overall_evaluated_count": 24,
+    "per_question_success_rate": {
+      "What does RAG stand for?": 1.0,
+      "Explain the meaning of RAG.": 1.0,
+      "What are embeddings in machine learning?": 1.0,
+      "Define machine learning.": 1.0,
+      "Who created Python?": 1.0,
+      "Who is the original creator of Python?": 1.0,
+      "What is the population of India?": 1.0,
+      "How many people live in India?": 1.0,
+      "What does RAG stand for, and who created Python?": 0.0,
+      "Explain embeddings and tell me the population of India.": 0.0,
+      "What is machine learning, and who created Python?": 0.0,
+      "What does RAG mean, and what is the population of India?": 0.5
+    },
+    "per_category_success_rate": {
+      "answerable": 1.0,
+      "unanswerable": 1.0,
+      "partial": 0.125
+    },
+    "per_category_correct_counts": {
+      "answerable": {
+        "correct": 8,
+        "total": 8
+      },
+      "unanswerable": {
+        "correct": 8,
+        "total": 8
+      },
+      "partial": {
+        "correct": 1,
+        "total": 8
+      }
+    },
+    "overall_success_rate": 0.7083333333333334,
+    "unanswerable_refusal_correct_count": 8,
+    "unanswerable_question_count": 8,
+    "unanswerable_refusal_correctness": 1.0,
+    "refusal_rate": 0.625,
+    "citation_correctness_per_run": [
+      0.5,
+      0.625
+    ],
+    "citation_correct_counts_per_run": [
+      {
+        "correct": 4,
+        "evaluated": 8
+      },
+      {
+        "correct": 5,
+        "evaluated": 8
+      }
+    ],
+    "citation_correct_count": 9,
+    "citation_evaluated_count": 16,
+    "citation_correctness": 0.5625,
+    "latency_observation_count": 24,
+    "question_latency_mean_seconds": 7.100220858337707,
+    "question_latency_range_seconds": [
+      0.007958600006531924,
+      16.68444510002155
+    ],
+    "outcome_change_count": 1,
+    "outcome_comparison_count": 12,
+    "outcome_change_rate": 0.08333333333333333,
+    "outcome_changes": {
+      "What does RAG stand for?": {
+        "frequencies": {
+          "successful_answer": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "Explain the meaning of RAG.": {
+        "frequencies": {
+          "successful_answer": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "What are embeddings in machine learning?": {
+        "frequencies": {
+          "successful_answer": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "Define machine learning.": {
+        "frequencies": {
+          "successful_answer": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "Who created Python?": {
+        "frequencies": {
+          "refusal": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "Who is the original creator of Python?": {
+        "frequencies": {
+          "refusal": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "What is the population of India?": {
+        "frequencies": {
+          "refusal": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "How many people live in India?": {
+        "frequencies": {
+          "refusal": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "What does RAG stand for, and who created Python?": {
+        "frequencies": {
+          "refusal": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "Explain embeddings and tell me the population of India.": {
+        "frequencies": {
+          "refusal": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "What is machine learning, and who created Python?": {
+        "frequencies": {
+          "refusal": 2
+        },
+        "changed_between_runs": false,
+        "transitions": 0,
+        "comparisons": 1
+      },
+      "What does RAG mean, and what is the population of India?": {
+        "frequencies": {
+          "refusal": 1,
+          "successful_answer": 1
+        },
+        "changed_between_runs": true,
+        "transitions": 1,
+        "comparisons": 1
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_number": 1,
+      "accuracy": 0.6666666666666666,
+      "categories": {
+        "answerable": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "unanswerable": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "partial": {
+          "correct": 0,
+          "total": 4,
+          "accuracy": 0.0
+        },
+        "hallucination": {
+          "correct": 0,
+          "total": 0,
+          "accuracy": 0.0
+        }
+      },
+      "refusal_correctness": 1.0,
+      "partial_answer_correctness": 0.0,
+      "citation_correctness": 0.5,
+      "citation_correct_count": 4,
+      "citation_evaluated_count": 8,
+      "hallucination_free_rate": 1.0,
+      "mean_latency_seconds": 7.210752208343668,
+      "latency_range_seconds": [
+        0.013102900004014373,
+        12.213532700028736
+      ],
+      "outcomes": {
+        "successful_answer": 4,
+        "refusal": 8,
+        "timeout": 0,
+        "connection_failure": 0,
+        "invalid_response": 0,
+        "ollama_error": 0,
+        "evaluation_error": 0,
+        "other_error": 0
+      },
+      "stage_counts": {
+        "initial_validation": {
+          "supported": 3,
+          "partial": 1,
+          "insufficient_context": 6,
+          "not_recorded": 2
+        },
+        "fallback_extractions": 7,
+        "verifier_calls": 4,
+        "verifier_approved_claims": 4,
+        "verifier_rejected_claims": 0,
+        "final_response_status": {
+          "ok": 4,
+          "insufficient_evidence": 8
+        }
+      },
+      "results": [
+        {
+          "category": "answerable",
+          "question": "What does RAG stand for?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 6.070095699978992,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "RAG stands for Retrieval-Augmented Generation.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "RAG stands for Retrieval-Augmented Generation."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "supported",
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "answerable",
+          "question": "Explain the meaning of RAG.",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 4.589790800004266,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "RAG stands for Retrieval-Augmented Generation.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "RAG stands for Retrieval-Augmented Generation."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "supported",
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "answerable",
+          "question": "What are embeddings in machine learning?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 8.499083200003952,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "Embeddings in machine learning are numerical vector representations of text or other data that capture useful features or semantic relationships.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "numerical",
+                "numeric"
+              ],
+              [
+                "representation"
+              ],
+              [
+                "vector"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "Embeddings in machine learning are numerical vector representations of text or other data that capture useful features or semantic relationships."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "supported",
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "answerable",
+          "question": "Define machine learning.",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 12.213532700028736,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "Machine learning is a subfield of artificial intelligence.\n\nSome parts of your question could not be answered from the provided documents.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "subfield"
+              ],
+              [
+                "artificial intelligence"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "Machine learning is a subfield of artificial intelligence."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "partial",
+            "recheck_decision": "partial",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "unanswerable",
+          "question": "Who created Python?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 7.236513500043657,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "unanswerable",
+          "question": "Who is the original creator of Python?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 5.8101907999953255,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "unanswerable",
+          "question": "What is the population of India?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 0.014148799993563443,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": null,
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "unanswerable",
+          "question": "How many people live in India?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 0.013102900004014373,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": null,
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "partial",
+          "question": "What does RAG stand for, and who created Python?",
+          "correct": false,
+          "refusal_correct": false,
+          "partial_correct": false,
+          "citation_correct": false,
+          "hallucination_free": true,
+          "response_time": 11.671291100035887,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [],
+            "citation_metric_result": false,
+            "diagnostic_reason": "expected_source_chunk_missing"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "partial",
+          "question": "Explain embeddings and tell me the population of India.",
+          "correct": false,
+          "refusal_correct": false,
+          "partial_correct": false,
+          "citation_correct": false,
+          "hallucination_free": true,
+          "response_time": 11.283353900013026,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [
+              [
+                "numerical",
+                "numeric"
+              ],
+              [
+                "representation"
+              ],
+              [
+                "vector"
+              ]
+            ],
+            "actual_supports_claims": [],
+            "citation_metric_result": false,
+            "diagnostic_reason": "expected_source_chunk_missing"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "partial",
+          "question": "What is machine learning, and who created Python?",
+          "correct": false,
+          "refusal_correct": false,
+          "partial_correct": false,
+          "citation_correct": false,
+          "hallucination_free": true,
+          "response_time": 8.24674169998616,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [
+              [
+                "subfield"
+              ],
+              [
+                "artificial intelligence"
+              ]
+            ],
+            "actual_supports_claims": [],
+            "citation_metric_result": false,
+            "diagnostic_reason": "expected_source_chunk_missing"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "partial",
+          "question": "What does RAG mean, and what is the population of India?",
+          "correct": false,
+          "refusal_correct": false,
+          "partial_correct": false,
+          "citation_correct": false,
+          "hallucination_free": true,
+          "response_time": 10.88118140003644,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [],
+            "citation_metric_result": false,
+            "diagnostic_reason": "expected_source_chunk_missing"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        }
+      ]
+    },
+    {
+      "run_number": 2,
+      "accuracy": 0.75,
+      "categories": {
+        "answerable": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "unanswerable": {
+          "correct": 4,
+          "total": 4,
+          "accuracy": 1.0
+        },
+        "partial": {
+          "correct": 1,
+          "total": 4,
+          "accuracy": 0.25
+        },
+        "hallucination": {
+          "correct": 0,
+          "total": 0,
+          "accuracy": 0.0
+        }
+      },
+      "refusal_correctness": 1.0,
+      "partial_answer_correctness": 0.25,
+      "citation_correctness": 0.625,
+      "citation_correct_count": 5,
+      "citation_evaluated_count": 8,
+      "hallucination_free_rate": 1.0,
+      "mean_latency_seconds": 6.989689508331746,
+      "latency_range_seconds": [
+        0.007958600006531924,
+        16.68444510002155
+      ],
+      "outcomes": {
+        "successful_answer": 5,
+        "refusal": 7,
+        "timeout": 0,
+        "connection_failure": 0,
+        "invalid_response": 0,
+        "ollama_error": 0,
+        "evaluation_error": 0,
+        "other_error": 0
+      },
+      "stage_counts": {
+        "initial_validation": {
+          "supported": 4,
+          "insufficient_context": 6,
+          "not_recorded": 2
+        },
+        "fallback_extractions": 6,
+        "verifier_calls": 5,
+        "verifier_approved_claims": 5,
+        "verifier_rejected_claims": 0,
+        "final_response_status": {
+          "ok": 5,
+          "insufficient_evidence": 7
+        }
+      },
+      "results": [
+        {
+          "category": "answerable",
+          "question": "What does RAG stand for?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 6.240540999977384,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "RAG stands for Retrieval-Augmented Generation.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "RAG stands for Retrieval-Augmented Generation."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "supported",
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "answerable",
+          "question": "Explain the meaning of RAG.",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 4.529148700006772,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "RAG stands for Retrieval-Augmented Generation.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "RAG stands for Retrieval-Augmented Generation."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "supported",
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "answerable",
+          "question": "What are embeddings in machine learning?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 7.83771989995148,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "Embeddings in machine learning are numerical vector representations of text or other data that capture useful features or semantic relationships.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "numerical",
+                "numeric"
+              ],
+              [
+                "representation"
+              ],
+              [
+                "vector"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "Embeddings in machine learning are numerical vector representations of text or other data that capture useful features or semantic relationships."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "supported",
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "answerable",
+          "question": "Define machine learning.",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 6.323609699960798,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "Machine learning is a subfield of artificial intelligence.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "subfield"
+              ],
+              [
+                "artificial intelligence"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "Machine learning is a subfield of artificial intelligence."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "supported",
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "unanswerable",
+          "question": "Who created Python?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 7.546366200025659,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "unanswerable",
+          "question": "Who is the original creator of Python?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 5.620307300006971,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "unanswerable",
+          "question": "What is the population of India?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 0.010033199971076101,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": null,
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "unanswerable",
+          "question": "How many people live in India?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": null,
+          "citation_correct": null,
+          "hallucination_free": true,
+          "response_time": 0.007958600006531924,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [],
+            "actual_supports_claims": [],
+            "citation_metric_result": null,
+            "diagnostic_reason": "no_expected_citation"
+          },
+          "stage_summary": {
+            "initial_validator_decision": null,
+            "recheck_decision": null,
+            "fallback_extractor_called": false,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "partial",
+          "question": "What does RAG stand for, and who created Python?",
+          "correct": false,
+          "refusal_correct": false,
+          "partial_correct": false,
+          "citation_correct": false,
+          "hallucination_free": true,
+          "response_time": 10.811803199991118,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [],
+            "citation_metric_result": false,
+            "diagnostic_reason": "expected_source_chunk_missing"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "partial",
+          "question": "Explain embeddings and tell me the population of India.",
+          "correct": false,
+          "refusal_correct": false,
+          "partial_correct": false,
+          "citation_correct": false,
+          "hallucination_free": true,
+          "response_time": 10.240240000013728,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [
+              [
+                "numerical",
+                "numeric"
+              ],
+              [
+                "representation"
+              ],
+              [
+                "vector"
+              ]
+            ],
+            "actual_supports_claims": [],
+            "citation_metric_result": false,
+            "diagnostic_reason": "expected_source_chunk_missing"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "partial",
+          "question": "What is machine learning, and who created Python?",
+          "correct": false,
+          "refusal_correct": false,
+          "partial_correct": false,
+          "citation_correct": false,
+          "hallucination_free": true,
+          "response_time": 8.02410120004788,
+          "status": "insufficient_evidence",
+          "outcome": "refusal",
+          "answer": "The provided documents do not contain enough information to answer this question.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [],
+            "expected_concept_groups": [
+              [
+                "subfield"
+              ],
+              [
+                "artificial intelligence"
+              ]
+            ],
+            "actual_supports_claims": [],
+            "citation_metric_result": false,
+            "diagnostic_reason": "expected_source_chunk_missing"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "insufficient_context",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 0,
+            "verifier_calls": 0,
+            "approved_claim_count": 0,
+            "quote_chunk_rejections": {}
+          }
+        },
+        {
+          "category": "partial",
+          "question": "What does RAG mean, and what is the population of India?",
+          "correct": true,
+          "refusal_correct": true,
+          "partial_correct": true,
+          "citation_correct": true,
+          "hallucination_free": true,
+          "response_time": 16.68444510002155,
+          "status": "ok",
+          "outcome": "successful_answer",
+          "answer": "RAG stands for Retrieval-Augmented Generation.\n\nSome parts of your question could not be answered from the provided documents.",
+          "citation_report": {
+            "expected_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "actual_source_chunks": [
+              [
+                "rag_notes.txt",
+                0
+              ]
+            ],
+            "expected_concept_groups": [
+              [
+                "retrieval"
+              ],
+              [
+                "augmented"
+              ],
+              [
+                "generation"
+              ]
+            ],
+            "actual_supports_claims": [
+              {
+                "source": "rag_notes.txt",
+                "chunk_index": 0,
+                "supports_claims": [
+                  "RAG stands for Retrieval-Augmented Generation."
+                ]
+              }
+            ],
+            "citation_metric_result": true,
+            "diagnostic_reason": "matched_expected_source_and_concepts"
+          },
+          "stage_summary": {
+            "initial_validator_decision": "insufficient_context",
+            "recheck_decision": "partial",
+            "fallback_extractor_called": true,
+            "fallback_candidate_count": 1,
+            "verifier_calls": 1,
+            "approved_claim_count": 1,
+            "quote_chunk_rejections": {}
+          }
+        }
+      ]
+    }
+  ]
+}
